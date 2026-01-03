@@ -2,6 +2,7 @@ package com.example.wapacompanion
 
 //Screens
 import com.example.wapacompanion.ui.screens.LoginScreen
+import com.example.wapacompanion.ui.screens.RegisterScreen
 import com.example.wapacompanion.ui.screens.InicioScreen
 
 //Librerias
@@ -41,9 +42,22 @@ class MainActivity : ComponentActivity() {
                     ) {
                         composable("login") {
                             LoginScreen(
-                                profesorViewModel,
+                                profesorViewModel = profesorViewModel,
                                 onNavegarDetalle = {
-                                    //navController.navigate("inicio")
+                                    navController.navigate("inicio")
+                                },
+                                onNavegarRegistro = {
+                                    navController.navigate("registro")
+                                }
+                            )
+                        }
+
+                        composable("registro") {
+                            RegisterScreen(
+                                profesorViewModel = profesorViewModel,
+                                onNavegarLogin = {
+                                    navController.popBackStack()
+                                    // O también puedes usar: navController.navigate("login")
                                 }
                             )
                         }

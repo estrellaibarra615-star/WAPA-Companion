@@ -13,7 +13,8 @@ import com.example.wapacompanion.viewmodel.ProfesorViewModel
 @Composable
 fun LoginScreen(
     profesorViewModel: ProfesorViewModel,
-    onNavegarDetalle: () -> Unit
+    onNavegarDetalle: () -> Unit,
+    onNavegarRegistro: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -27,7 +28,7 @@ fun LoginScreen(
         OutlinedTextField(
             label = { Text("Usuario") },
             value = profesorViewModel.user,
-            //it es el propio valor del campo es como usar self o algo así
+
             onValueChange = { profesorViewModel.userChange(it) },
             singleLine = true,
             modifier = Modifier
@@ -39,7 +40,7 @@ fun LoginScreen(
         OutlinedTextField(
             label = {Text("Contraseña")},
             value = profesorViewModel.password,
-            //it es el propio valor del campo es como usar self o algo así
+
             onValueChange = { profesorViewModel.passwordChange(it) },
             singleLine = true,
             modifier = Modifier
@@ -61,6 +62,16 @@ fun LoginScreen(
                 .padding(horizontal = 30.dp)
         ) {
             Text(if (profesorViewModel.isCargando) "Cargando..." else "Iniciar sesión")
+        }
+
+        Spacer(Modifier.height(16.dp))
+
+
+        TextButton(
+            onClick = onNavegarRegistro,
+            modifier = Modifier.padding(horizontal = 30.dp)
+        ) {
+            Text("¿No tienes cuenta? Regístrate")
         }
     }
 }

@@ -12,4 +12,6 @@ import okhttp3.ResponseBody
 interface ProfesorApiService {
     @POST("login")
     suspend fun login(@Body request: ProfesorModel): Response<SimpleResponse>
+    @POST("registro")
+    suspend fun registrar(@Body nuevoProfesor: ProfesorModel): Response<SimpleResponse>
 }
